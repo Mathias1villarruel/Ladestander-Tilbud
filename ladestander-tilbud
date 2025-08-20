@@ -1,0 +1,268 @@
+import React, { useState } from "react";
+
+// Simple, dependency-free landing page suitable for Vercel/Netlify.
+// Tailwind-friendly classes included. Replace form action with your provider (Formspark, Getform, Netlify Forms, Airtable Webhook, Make.com, etc.)
+// Monetization: sell qualified leads to lokale installatører af elbil-ladestandere.
+
+export default function Page() {
+  const [submitted, setSubmitted] = useState(false);
+
+  return (
+    <main className="min-h-screen bg-gray-50 text-gray-900">
+      {/* Header */}
+      <header className="sticky top-0 z-20 bg-white/80 backdrop-blur border-b border-gray-200">
+        <div className="mx-auto max-w-6xl px-4 py-3 flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <div className="h-9 w-9 rounded-2xl bg-emerald-500 flex items-center justify-center text-white font-bold">EV</div>
+            <span className="font-semibold">LadestanderTilbud</span>
+          </div>
+          <nav className="hidden md:flex items-center gap-6 text-sm">
+            <a href="#how" className="hover:text-emerald-600">Sådan fungerer det</a>
+            <a href="#trust" className="hover:text-emerald-600">Hvorfor os</a>
+            <a href="#faq" className="hover:text-emerald-600">FAQ</a>
+            <a href="#get-offers" className="px-3 py-1.5 rounded-xl bg-emerald-600 text-white shadow">Få 3 tilbud</a>
+          </nav>
+        </div>
+      </header>
+
+      {/* Hero */}
+      <section className="relative overflow-hidden">
+        <div className="mx-auto max-w-6xl px-4 py-14 grid md:grid-cols-2 gap-10 items-center">
+          <div>
+            <h1 className="text-3xl md:text-5xl font-extrabold leading-tight">
+              Få <span className="text-emerald-600">3 gratis tilbud</span> på installation af elbil-ladestander – sammenlign pris, tid og service
+            </h1>
+            <p className="mt-4 text-lg text-gray-600">
+              Spar tid og penge. Vi matcher dig med godkendte, lokale installatører. Det er gratis og uforpligtende.
+            </p>
+            <ul className="mt-6 grid sm:grid-cols-3 gap-3 text-sm">
+              {[
+                "Autoriserede installatører",
+                "Gennemsigtig pris",
+                "Svar inden 24 timer",
+              ].map((b) => (
+                <li key={b} className="flex items-center gap-2 bg-white p-3 rounded-2xl shadow-sm border">
+                  <span className="inline-block h-5 w-5 rounded-full bg-emerald-600" /> {b}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div id="get-offers" className="bg-white rounded-3xl shadow-xl border p-6 md:p-8">
+            {!submitted ? (
+              <LeadForm onSuccess={() => setSubmitted(true)} />
+            ) : (
+              <ThankYou />
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* Logos / Social proof */}
+      <section className="py-8">
+        <div className="mx-auto max-w-6xl px-4">
+          <p className="text-center text-sm text-gray-500">Vi matcher dig med leverandører der arbejder med bl.a.</p>
+          <div className="mt-4 grid grid-cols-2 md:grid-cols-5 gap-3 opacity-80">
+            {["Easee", "Zaptec", "Wallbox", "ABB", "Garo"].map((x) => (
+              <div key={x} className="bg-white border rounded-2xl p-4 text-center text-sm shadow-sm">{x}</div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* How it works */}
+      <section id="how" className="py-14 bg-white border-y">
+        <div className="mx-auto max-w-6xl px-4">
+          <h2 className="text-2xl md:text-3xl font-bold">Sådan fungerer det</h2>
+          <div className="mt-8 grid md:grid-cols-3 gap-6">
+            {[
+              {step: "1", title: "Fortæl om din bolig", text: "Udfyld formularen på 1 minut: installationstype, eltavle, adresse."},
+              {step: "2", title: "Vi matcher dig", text: "Vi sender din opgave til 2–3 relevante installatører tæt på dig."},
+              {step: "3", title: "Sammenlign og vælg", text: "Du modtager tilbud direkte og vælger den løsning, der passer dig."},
+            ].map((c) => (
+              <div key={c.step} className="p-6 rounded-3xl border shadow-sm bg-gray-50">
+                <div className="h-10 w-10 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold">{c.step}</div>
+                <h3 className="mt-4 font-semibold text-lg">{c.title}</h3>
+                <p className="text-gray-600 mt-1 text-sm">{c.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Trust */}
+      <section id="trust" className="py-14">
+        <div className="mx-auto max-w-6xl px-4 grid md:grid-cols-2 gap-10 items-center">
+          <div className="bg-white border rounded-3xl p-6 shadow-sm">
+            <h3 className="text-xl font-bold">Hvorfor bruge LadestanderTilbud?</h3>
+            <ul className="mt-4 space-y-3 text-sm text-gray-700">
+              <li>• Kun autoriserede installatører og dokumentation i orden.</li>
+              <li>• Skarpe priser via konkurrence mellem flere leverandører.</li>
+              <li>• Hurtig respons – typisk inden for 24 timer.</li>
+              <li>• Hjælp til tilskud, ladeboks-valg og placering.</li>
+            </ul>
+          </div>
+          <div className="bg-emerald-50 border rounded-3xl p-6">
+            <h4 className="font-semibold">Estimer din besparelse</h4>
+            <p className="text-sm text-gray-600 mt-1">Mange sparer 2.000–4.000 kr ved at sammenligne 3 tilbud i stedet for at gå med det første.</p>
+            <div className="mt-6 grid grid-cols-2 gap-3 text-sm">
+              {[
+                {label: "Gns. installationspris", value: "9.500 kr"},
+                {label: "Mulig besparelse", value: "op til 30%"},
+                {label: "Tilfredshed", value: "4.8/5"},
+                {label: "Svartid", value: "< 24 t"},
+              ].map((i) => (
+                <div key={i.label} className="bg-white rounded-2xl p-4 border shadow-sm">
+                  <div className="text-gray-500 text-xs">{i.label}</div>
+                  <div className="font-semibold">{i.value}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section id="faq" className="py-14 bg-white border-t">
+        <div className="mx-auto max-w-6xl px-4">
+          <h2 className="text-2xl md:text-3xl font-bold">Ofte stillede spørgsmål</h2>
+          <div className="mt-8 grid md:grid-cols-2 gap-6">
+            <Faq q="Hvad koster det?" a="Tjenesten er gratis og uforpligtende for dig som forbruger. Vi får en lille betaling fra installatørerne, når vi skaber en kvalificeret kontakt." />
+            <Faq q="Hvor hurtigt får jeg svar?" a="Typisk samme dag eller senest næste hverdag afhængigt af tidspunkt." />
+            <Faq q="Hvem ser mine oplysninger?" a="Kun de 2–3 installatører, vi matcher dig med. Dine data deles ikke bredt og gemmes kun til at formidle kontakten." />
+            <Faq q="Kan I rådgive om valg af ladeboks?" a="Ja, og installatørerne kan foreslå modeller ud fra dit behov og din eltavle." />
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="py-10">
+        <div className="mx-auto max-w-6xl px-4 grid md:grid-cols-3 gap-6 text-sm">
+          <div>
+            <div className="font-semibold">LadestanderTilbud</div>
+            <p className="text-gray-600 mt-2">Matcher boligejere med autoriserede el-installatører for tryg installation af ladeboks.</p>
+          </div>
+          <div>
+            <div className="font-semibold">Kontakt</div>
+            <p className="text-gray-600 mt-2">kontakt@ladestandertilbud.dk<br/>CVR / Adresse (indsæt)</p>
+          </div>
+          <div>
+            <div className="font-semibold">Juridisk</div>
+            <p className="text-gray-600 mt-2">Privatlivspolitik · Vilkår · Cookies</p>
+          </div>
+        </div>
+        <p className="text-center text-xs text-gray-500 mt-6">© {new Date().getFullYear()} LadestanderTilbud ApS</p>
+      </footer>
+
+      {/* Simple JSON-LD for Service business (adjust name, url, areaServed) */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        name: "LadestanderTilbud",
+        url: "https://ladestandertilbud.dk",
+        areaServed: "Denmark",
+        description: "Få 3 gratis tilbud på installation af elbil-ladestander fra autoriserede installatører",
+        serviceType: "EV charger installation",
+      }) }} />
+    </main>
+  );
+}
+
+function LeadForm({ onSuccess }: { onSuccess: () => void }) {
+  const [loading, setLoading] = useState(false);
+
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const form = e.currentTarget;
+    setLoading(true);
+
+    // Replace with your own endpoint (Formspark/Getform/Netlify/Airtable)
+    const endpoint = "https://submit-form.com/REPLACE_WITH_YOUR_FORMSPARK_ID";
+    const data = Object.fromEntries(new FormData(form) as any);
+
+    try {
+      await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(data),
+      });
+      onSuccess();
+    } catch (err) {
+      alert("Noget gik galt – prøv igen om lidt.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <form onSubmit={handleSubmit} className="space-y-4">
+      <h3 className="text-xl font-bold">Fortæl kort om din opgave</h3>
+      <p className="text-sm text-gray-600">Det tager ca. 1 minut. Vi matcher dig med 2–3 installatører.</p>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <Input label="Fulde navn" name="name" required />
+        <Input label="Telefon" name="phone" required />
+        <Input label="Email" name="email" type="email" required />
+        <Input label="Adresse" name="address" required />
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <Select label="Boligtype" name="homeType" options={["Hus", "Lejlighed", "Sommerhus", "Andet"]} />
+        <Select label="Eltavle-afstand (ca.)" name="panelDistance" options={["< 5 m", "5–10 m", "10–20 m", "> 20 m"]} />
+      </div>
+
+      <Select label="Ønsket ladeboks" name="chargerPref" options={["Ingen præference", "Easee", "Zaptec", "Wallbox", "Andet"]} />
+      <Textarea label="Beskriv kort din situation" name="notes" placeholder="Fx ny installation i carport, ønsker 11 kW, gerne hurtig opsætning." />
+
+      <div className="flex items-center gap-2 text-xs text-gray-600">
+        <input type="checkbox" required className="h-4 w-4" />
+        <span>Jeg accepterer, at mine oplysninger deles med relevante installatører for at modtage tilbud.</span>
+      </div>
+
+      <button type="submit" disabled={loading} className="w-full py-3 rounded-2xl bg-emerald-600 text-white font-semibold shadow hover:brightness-110 disabled:opacity-60">
+        {loading ? "Sender..." : "Få dine 3 tilbud gratis"}
+      </button>
+      <p className="text-center text-xs text-gray-500">Gratis og uforpligtende.</p>
+    </form>
+  );
+}
+
+function ThankYou() {
+  return (
+    <div className="text-center">
+      <div className="mx-auto h-12 w-12 rounded-full bg-emerald-600 mb-3" />
+      <h3 className="text-xl font-bold">Tak! Din forespørgsel er modtaget</h3>
+      <p className="text-sm text-gray-600 mt-1">Vi matcher dig nu med 2–3 installatører. Du hører fra dem hurtigst muligt.</p>
+    </div>
+  );
+}
+
+function Input({ label, name, type = "text", required=false }: { label: string; name: string; type?: string; required?: boolean }) {
+  return (
+    <label className="block text-sm">
+      <span className="text-gray-700">{label}</span>
+      <input name={name} type={type} required={required} className="mt-1 w-full rounded-2xl border px-3 py-2 outline-none focus:ring-2 focus:ring-emerald-500" />
+    </label>
+  );
+}
+
+function Select({ label, name, options }: { label: string; name: string; options: string[] }) {
+  return (
+    <label className="block text-sm">
+      <span className="text-gray-700">{label}</span>
+      <select name={name} className="mt-1 w-full rounded-2xl border px-3 py-2 outline-none focus:ring-2 focus:ring-emerald-500">
+        {options.map((o) => (
+          <option key={o} value={o}>{o}</option>
+        ))}
+      </select>
+    </label>
+  );
+}
+
+function Textarea({ label, name, placeholder="" }: { label: string; name: string; placeholder?: string }) {
+  return (
+    <label className="block text-sm">
+      <span className="text-gray-700">{label}</span>
+      <textarea name={name} placeholder={placeholder} rows={4} className="mt-1 w-full rounded-2xl border px-3 py-2 outline-none focus:ring-2 focus:ring-emerald-500" />
+    </label>
+  );
+}
